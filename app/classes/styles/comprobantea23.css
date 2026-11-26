@@ -1,0 +1,67 @@
+/*
+ * Empty Stylesheet file.
+ */
+
+.mainFxmlClass {
+
+}
+.table-view {
+    -fx-border-color: black;
+    -fx-border-width: 1px;
+    -fx-border-radius: 15px;
+    -fx-background-radius:15px;
+    -fx-padding: 0;
+}
+
+.table-view .filler {
+}
+.table-view.column-header:last-child{
+    -fx-background-radius:0 15px 0 0;
+    -fx-border-radius:0 15px 0 0;
+}
+.table-view.column-header:first-child{
+    -fx-background-radius:15px 0 0 0;
+    -fx-border-radius:15px 0 0 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #e0e0e0;
+    -fx-border-color: black;
+    -fx-border-width: 0 1px 0 1px;
+   
+}
+
+.table-view .column-header {
+    -fx-border-color: black;
+    -fx-border-width: 0 1px 1px 0;
+    
+}
+
+.table-row-cell {
+    -fx-border-color: black;
+    -fx-border-width: 0 0 0 0;
+    -fx-background-insets: 0;
+}
+
+.table-cell {
+    -fx-border-color: black;
+    -fx-border-width: 1px;
+}
+
+.text-field.noline {
+    -fx-background-color:transparent;
+    -fx-border-color: black;
+    -fx-border-width: 0 0 0 0;
+    
+}
+.text-field.underline {
+    -fx-background-color:transparent;
+    -fx-border-color: black;
+    -fx-border-width: 0 0 1px 0;
+    
+}
+.text-field.line {
+    -fx-background-color:transparent;
+    -fx-border-color: black;
+    -fx-border-width:1px;
+}

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="781.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ActivoFijoController">
+   <children>
+      <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="200.0" style="-fx-background-color: #5B96C3;">
+         <children>
+            <ImageView fitHeight="74.0" fitWidth="200.0" layoutX="2.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Logo-aapsa_horizontal_blanco.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="125.0" fitWidth="128.0" layoutX="40.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../profilewhite.png" />
+               </image>
+            </ImageView>
+            <!-- Botones de navegación -->
+            <Button fx:id="btnA22" layoutX="39.0" layoutY="218.0" mnemonicParsing="false" onAction="#irA22" style="-fx-border-radius: 25px; -fx-background-color: #5B96C3; -fx-border-width: 1px; -fx-border-color: white;" text="COMPROBANTE A22" textFill="WHITE" />
+
+            <Button fx:id="btnA23" layoutX="36.0" layoutY="288.0" mnemonicParsing="false" onAction="#irA23" style="-fx-border-radius: 25px; -fx-background-color: #5B96C3; -fx-border-width: 1px; -fx-border-color: white;" text="COMPROBANTE A23" textFill="WHITE" />
+
+            <Button fx:id="btnEmpleado" layoutX="33.0" layoutY="355.0" mnemonicParsing="false" onAction="#irEmpleado" style="-fx-border-radius: 25px; -fx-background-color: #5B96C3; -fx-border-width: 1px; -fx-border-color: white;" text="AGREGAR EMPLEADO" textFill="WHITE" />
+
+            <!-- Botón Home -->
+            <Button fx:id="btnHome" layoutX="67.0" layoutY="414.0" mnemonicParsing="false" onAction="#irHome" prefHeight="27.0" prefWidth="65.0" style="-fx-border-radius: 25px; -fx-background-color: #5B96C3;                             -fx-border-width: 1px; -fx-border-color: white;" text="HOME" textFill="WHITE" />
+            <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="13.0" layoutY="450.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../sloganAAPSA.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Pane>
+      <Pane layoutX="200.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="573.0" style="-fx-background-color: WHITE;">
+         <children>
+            <Label layoutX="169.0" layoutY="14.0" prefHeight="56.0" prefWidth="271.0" text="AGREGAR ACTIVO FIJO" textFill="#786db9">
+                <font>
+                    <Font name="Arial Black" size="20.0" />
+                </font>
+            </Label>
+
+            <!-- Campo de búsqueda -->
+    <TextField fx:id="txtBuscarActivo" layoutX="37.0" layoutY="67.0" onKeyReleased="#buscarActivoEnTabla" prefHeight="25.0" prefWidth="509.0" promptText="Buscar activo..." />
+
+    <!-- DESCRIPCIÓN -->
+    <Label layoutX="37.0" layoutY="156.0" text="DESCRIPCIÓN:">
+        <font><Font name="System Bold" size="14.0" /></font>
+    </Label>
+    <TextField fx:id="txtDescripcion" layoutX="37.0" layoutY="181.0" prefHeight="30.0" prefWidth="509.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+    <!-- GRUPO -->
+    <Label layoutX="37.0" layoutY="230.0" text="GRUPO:">
+        <font><Font name="System Bold" size="14.0" /></font>
+    </Label>
+    <ComboBox fx:id="cmbGrupo" layoutX="37.0" layoutY="255.0" prefHeight="30.0" prefWidth="150.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+    <!-- CLASE -->
+    <Label layoutX="306.0" layoutY="298.0" text="CLASE:">
+    <font><Font name="System Bold" size="14.0" /></font>
+    </Label>
+    <ComboBox fx:id="cmbClase" layoutX="306.0" layoutY="323.0" prefHeight="30.0" prefWidth="150.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+    <TextField fx:id="txtNuevaClase" layoutX="306.0" layoutY="386.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="150.0" promptText="Nombre nueva clase" style="-fx-border-radius: 25px;" />
+    <Button layoutX="467.0" layoutY="386.0" onAction="#handleAgregarNuevaClase" prefHeight="30.0" text="+" />
+
+    <!-- CONSECUTIVO ALMACÉN (Solo se muestra) -->
+    <Label layoutX="37.0" layoutY="300.0" text="CONSECUTIVO ALMACÉN:">
+        <font><Font name="System Bold" size="14.0" /></font>
+    </Label>
+    <TextField fx:id="txtConsecutivoAlmacen" editable="false" layoutX="37.0" layoutY="325.0" prefHeight="25.0" prefWidth="180.0" style="-fx-background-color: WHITE; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+    <!-- UNIDAD DE MEDIDA -->
+    <Label layoutX="306.0" layoutY="228.0" text="UNIDAD DE MEDIDA:">
+        <font><Font name="System Bold" size="14.0" /></font>
+    </Label>
+    <TextField fx:id="txtUnidadMedida" layoutX="306.0" layoutY="253.0" prefHeight="30.0" prefWidth="180.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+    
+    <Label layoutX="35.0" layoutY="357.0" text="ESTADO:"> <font><Font name="System Bold" size="14.0" /></font>
+    </Label>
+    <ComboBox fx:id="cmbEstado" layoutX="37.0" layoutY="385.0" prefHeight="30.0" prefWidth="180.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+    <!-- BOTÓN GUARDAR -->
+    <Button layoutX="196.0" layoutY="445.0" mnemonicParsing="false" onAction="#guardarActivo" prefHeight="30.0" prefWidth="104.0" style="-fx-background-color: #5B96C3; -fx-border-radius: 25px;" text="GUARDAR" textFill="WHITE">
+        <font><Font name="Arial Black" size="14.0" /></font>
+    </Button>
+    
+    <!-- Boton dar de baja}-->
+         <Button fx:id="btnDarDeBaja" layoutX="315.0" layoutY="446.0" mnemonicParsing="false" onAction="#handleDarDeBajaActivo" prefHeight="30.0" prefWidth="120.0" style="-fx-background-color: #C35B5B; -fx-border-radius: 25px;" text="DAR DE BAJA" textFill="WHITE">
+        <font><Font name="Arial Black" size="12.0" /></font>
+    </Button>
+
+    <!--boton nuevo activo--> 
+        <Button fx:id="btnNuevo" layoutX="60.0" layoutY="445.0" mnemonicParsing="false" onAction="#handleNuevoActivoButton" prefHeight="30.0" prefWidth="104.0" style="-fx-background-color: #6CBC5B; -fx-border-radius: 25px;" text="NUEVO" textFill="WHITE">
+            <font><Font name="Arial Black" size="14.0" /></font>
+        </Button>
+
+    <!-- Imagen Footer -->
+    <ImageView fitHeight="150.0" fitWidth="573.0" layoutX="1.0" layoutY="476.0" pickOnBounds="true" preserveRatio="true">
+        <image>
+            <Image url="@../footer.jpg" />
+        </image>
+    </ImageView>
+      
+                  <TitledPane fx:id="titledPane" expanded="false" layoutX="37.0" layoutY="94.0" prefWidth="392.0" text="Lista de Activos">
+               <content>
+                    <TableView fx:id="tblActivos">
+                        <columns>
+                            <TableColumn fx:id="colDescripcion" prefWidth="150" text="Descripcion" />
+                            <TableColumn fx:id="colConsecutivoAlmacen" prefWidth="150" text="Consecutivo&#10;Almacen" />
+                            <TableColumn fx:id="colUnidadMedida" prefWidth="100" text="Unidad de&#10;Medida" />
+                            <TableColumn fx:id="colEstado" prefWidth="100" text="Estado" />
+                        </columns>
+                    </TableView>
+               </content>
+            </TitledPane>
+        </children>
+      </Pane>
+   </children>
+</Pane>

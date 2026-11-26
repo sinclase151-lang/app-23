@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    @page {
+      size: letter;
+      margin: 2cm;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      margin: 0;
+      padding: 0;
+      color: black;
+    }
+
+    .header {
+        display: table;
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin-bottom: 10px;
+        height: 40px; /* o ajustable */
+        border: 1px solid black;
+      }
+
+      .header > div {
+        display: table-cell;
+        vertical-align: middle;
+        border: 1px solid black;
+        padding: 5px;
+      }
+
+      /* Logo a la izquierda (25%) */
+      .header .logo {
+        width: 25%;
+        text-align: center;
+      }
+
+      .header .logo img {
+        max-height: 50px;
+        max-width: 90%;
+      }
+
+      /* Título al centro (50% o auto para expandirse) */
+      .header .titulopr {
+        width: auto;
+        text-align: center;
+        font-weight: bold;
+        font-size: 16px;
+      }
+
+      /* Código a la derecha (25%) */
+      .header .codigo {
+        width: 15%;
+        text-align: right;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+    .registro-num {
+      margin: 10px 0;
+      text-align: right;
+      font-weight: bold;
+    }
+
+    .datos-empleado {
+        width: 100%;
+        border: 1px solid black;
+        margin-bottom: 10px;
+        padding: 8px;
+        box-sizing: border-box;
+    }
+
+    .fecha-registro-linea {
+        margin-bottom: 8px;
+        font-size: 10px;
+    }
+
+    .titulo-fecha { /* Para "FECHA DE REGISTRO:" */
+        font-weight: bold;
+        margin-right: 8px;
+        display: inline-block; /* Para que esté en la misma línea que las cajas */
+        vertical-align: middle;
+    }
+
+    .cajas-fecha input {
+        width: 28px; /* Ligeramente más ancho para mejor visualización */
+        height: 16px;
+        text-align: center;
+        border: 1px solid black;
+        margin-right: 3px;
+        font-size: 10px;
+        padding: 1px;
+        background-color: #f0f0f0;
+    }
+    .cajas-fecha {
+        display: inline-block; /* Para que esté en la misma línea que el título */
+        vertical-align: middle;
+    }
+
+    .tabla-campos-empleado {
+        width: 100%;
+        border-collapse: collapse; /* Evita dobles bordes entre celdas si los añades */
+        font-size: 10px;
+        margin-top: 5px;
+    }
+
+    .tabla-campos-empleado td {
+        padding: 2px 0px; /* Ajusta padding vertical, sin padding horizontal para que el .valor se expanda */
+        vertical-align: baseline; /* Alinea la línea base del texto */
+    }
+
+    .tabla-campos-empleado .campo-label {
+        width: 130px; /* Ancho fijo para la etiqueta del título */
+        font-weight: bold;
+        text-align: left;
+        padding-right: 5px; /* Espacio entre título y valor */
+        white-space: nowrap; /* Evita que el título se parta */
+    }
+
+    .tabla-campos-empleado .campo-valor {
+        width: auto; /* El valor ocupa el espacio restante */
+        /* No necesitas 'display: inline-block' aquí si es una celda de tabla */
+    }
+
+    .tabla-campos-empleado .valor { /* El span dentro de la celda */
+        display: inline-block; /* Para que la línea de abajo solo ocupe el texto */
+        width: 98%; /* Ocupa casi todo el ancho de la celda */
+        border-bottom: 1px solid black;
+        min-height: 1.2em; /* Altura mínima para la línea */
+        padding-bottom: 1px;
+        word-break: break-word;
+    }
+    
+    .derecha .titulo, .derecha .valor {
+        text-align: left;
+    }
+
+    .tabla {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 9.5px;
+    }
+
+    .tabla th, .tabla td {
+      border: 1px solid black;
+      padding: 4px;
+      text-align: center;
+    }
+
+    .tabla .descripcion {
+      text-align: left;
+    }
+
+    .observacion {
+      border: 1px solid black;
+      padding: 6px;
+      margin-top: 10px;
+      height: 50px;
+    }
+
+    .nota {
+      border: 1px solid black;
+      padding: 6px;
+      margin-top: 10px;
+      font-size: 9px;
+      text-align: justify;
+    }
+
+    .firmas {
+        margin-top: 70px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .firma {
+        display: inline-block;
+        width: 30%;
+        border-top: 1px solid black;
+        margin: 0 10px;
+        padding-top: 5px;
+        font-size: 10px;
+      }
+
+
+  </style>
+
+
+</head>
+
+<body>
+  <div class="header">
+  <div class="logo">
+    <img src="{{logo}}" alt="Logo" />
+  </div>
+  <div class="titulopr">
+    COMPROBANTE DE SERVICIO A–22
+  </div>
+  <div class="codigo">
+    Código: F.SLO.034<br />
+    Versión: 8.0<br />
+    Vigencia: 26/03/2024
+  </div>
+</div>
+
+
+  <div class="registro-num">
+    REGISTRO A–22 N°: <span th:text="${numeroRegistro}"></span>
+  </div>
+
+  <div class="datos-empleado">
+        <div class="fecha-registro-linea">
+            <span class="titulo-fecha">FECHA DE REGISTRO:</span> <div class="cajas-fecha">
+                <input th:if="${dia != null}" type="text" th:value="${dia}" readonly="readonly" />
+                <input th:if="${mes != null}" type="text" th:value="${mes}" readonly="readonly" />
+                <input th:if="${anio != null}" type="text" th:value="${anio}" readonly="readonly" />
+            </div>
+        </div>
+
+        <table class="tabla-campos-empleado">
+            <tr>
+                <td class="campo-label"><span class="titulo">NOMBRES Y APELLIDOS:</span></td>
+                <td class="campo-valor"><span class="valor" th:text="${nombreEmpleado}"></span></td>
+                <td class="campo-label"><span class="titulo">CÉDULA:</span></td>
+                <td class="campo-valor"><span class="valor" th:text="${cedula}"></span></td>
+            </tr>
+            <tr>
+                <td class="campo-label"><span class="titulo">DIRECCIÓN:</span></td>
+                <td class="campo-valor"><span class="valor" th:text="${direccion}"></span></td>
+                <td class="campo-label"><span class="titulo">CELULAR:</span></td>
+                <td class="campo-valor"><span class="valor" th:text="${celular}"></span></td>
+            </tr>
+            <tr>
+                <td class="campo-label"><span class="titulo">CORREO:</span></td>
+                <td class="campo-valor"><span class="valor" th:text="${correo}"></span></td>
+                <td class="campo-label"><span class="titulo">DEPENDENCIA:</span></td>
+                <td class="campo-valor"><span class="valor" th:text="${dependencia}"></span></td>
+            </tr>
+            <tr>
+                <td class="campo-label"><span class="titulo">CARGO:</span></td>
+                <td class="campo-valor"><span class="valor" th:text="${cargo}"></span></td>
+                <td class="campo-label"><span class="titulo">FECHA DE INGRESO:</span></td>
+                <td class="campo-valor"><span class="valor" th:text="${fechaIngreso}"></span></td>
+            </tr>
+        </table>
+    </div>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th class="descripcion">DESCRIPCIÓN</th>
+        <th>CONSECUTIVO<br />ALMACÉN</th>
+        <th>UNIDAD<br />DE MEDIDA</th>
+        <th>CANTIDAD<br />SOLICITADA</th>
+        <th>CANTIDAD<br />ENTREGADA</th>
+        <th>FECHA<br />DE ENTREGA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="entrega : ${entregas}">
+        <td th:text="${entrega.activo.descripcion}">Descripción</td>
+        <td th:text="${entrega.activo.consecutivoAlmacen}">Consecutivo</td>
+        <td th:text="${entrega.activo.unidadMedida}">Unidad</td>
+        <td th:text="${entrega.cantidadSolicitada}">Solicitada</td>
+        <td th:text="${entrega.cantidadEntregada}">Entregada</td>
+        <td th:text="${entrega.fechaEntrega}">FechaEntrega</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="observacion">
+    <strong>OBSERVACIÓN:</strong><br />
+    <span th:text="${observacion}"></span>
+  </div>
+
+  <div class="nota">
+    <strong>NOTA:</strong> La persona que ha recibido los elementos relacionados en este comprobante, responderá por su pérdida, deterioro por negligencia, sin intervención del almacenista. Estos elementos no pueden ser entregados a otro funcionario de la Empresa. Los elementos inservibles deberán ser reintegrados oportunamente al Almacén.
+  </div>
+
+  <div class="firmas">
+    <div class="firma">
+      <strong>BODEGUERO</strong>
+      <br />
+      
+    </div>
+    <div class="firma">
+      <strong>COORDINADOR ALMACEN</strong>
+      <br />
+      
+    </div>
+    <div class="firma">
+      <strong>TRABAJADOR</strong>
+      <br />
+      
+    </div>
+  </div>
+
+</body>
+</html>

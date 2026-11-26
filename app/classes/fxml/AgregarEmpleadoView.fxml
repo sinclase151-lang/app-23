@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="781.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.EmpleadoController">
+   <children>
+      <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="200.0" style="-fx-background-color: #5B96C3;">
+         <children>
+            <!-- Logo -->
+            <ImageView fitHeight="74.0" fitWidth="200.0" layoutX="2.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@../Logo-aapsa_horizontal_blanco.png" />
+                </image>
+            </ImageView>
+
+            <!-- Imagen de perfil -->
+            <ImageView fitHeight="125.0" fitWidth="128.0" layoutX="40.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@../profilewhite.png" />
+                </image>
+            </ImageView>
+
+            <!-- Botones de navegación -->
+            <Button fx:id="btnA22" layoutX="39.0" layoutY="218.0" mnemonicParsing="false" onAction="#irA22" style="-fx-border-radius: 25px; -fx-background-color: #5B96C3;                             -fx-border-width: 1px; -fx-border-color: white;" text="COMPROBANTE A22" textFill="WHITE" />
+
+            <Button fx:id="btnA23" layoutX="36.0" layoutY="288.0" mnemonicParsing="false" onAction="#irA23" style="-fx-border-radius: 25px; -fx-background-color: #5B96C3;                             -fx-border-width: 1px; -fx-border-color: white;" text="COMPROBANTE A23" textFill="WHITE" />
+
+            <Button fx:id="btnActivoFijo" layoutX="33.0" layoutY="355.0" mnemonicParsing="false" onAction="#irActivoFijo" style="-fx-border-radius: 25px; -fx-background-color: #5B96C3;                             -fx-border-width: 1px; -fx-border-color: white;" text="AGREGAR ACTIVO FIJO" textFill="WHITE" />
+
+            <!-- Botón Home -->
+            <Button fx:id="btnHome" layoutX="67.0" layoutY="414.0" mnemonicParsing="false" onAction="#irHome" prefHeight="27.0" prefWidth="65.0" style="-fx-border-radius: 25px; -fx-background-color: #5B96C3;                             -fx-border-width: 1px; -fx-border-color: white;" text="HOME" textFill="WHITE" />
+
+            <!-- Slogan -->
+            <ImageView fitHeight="125.0" fitWidth="157.0" layoutX="29.0" layoutY="475.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@../sloganAAPSA.png" />
+                </image>
+            </ImageView>
+        </children>
+
+      </Pane>
+      <Pane layoutX="200.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="573.0" style="-fx-background-color: WHITE;">
+         <children>
+            <!-- Título -->
+            <Label layoutX="169.0" layoutY="14.0" prefHeight="56.0" prefWidth="271.0" text="AGREGAR EMPLEADO" textFill="#786db9">
+                <font>
+                    <Font name="Arial Black" size="20.0" />
+                </font>
+            </Label>
+
+            <TextField fx:id="txtBuscarEmpleado" layoutX="42.0" layoutY="70.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onKeyReleased="#buscarEmpleado" prefHeight="30.0" prefWidth="506.0" promptText="Buscar empleado..." />
+
+            <!-- Sección: Nombres y Apellidos -->
+            <Label layoutX="42.0" layoutY="154.0" text="NOMBRES:">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Label>
+            <TextField fx:id="txtNombre" layoutX="44.0" layoutY="177.0" prefHeight="27.0" prefWidth="485.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+            <Label layoutX="42.0" layoutY="208.0" text="APELLIDOS:">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Label>
+            <TextField fx:id="txtApellido" layoutX="44.0" layoutY="231.0" prefHeight="25.0" prefWidth="190.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+            <!-- Sección: Datos Personales -->
+            <Label layoutX="42.0" layoutY="264.0" text="CEDULA_NIT:">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Label>
+            <TextField fx:id="txtCedula" layoutX="44.0" layoutY="287.0" prefHeight="25.0" prefWidth="190.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+            <Label layoutX="42.0" layoutY="321.0" text="DIRECCION:">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Label>
+            <TextField fx:id="txtDireccion" layoutX="44.0" layoutY="343.0" prefHeight="25.0" prefWidth="190.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+            <Label layoutX="340.0" layoutY="208.0" text="CELULAR:">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Label>
+            <TextField fx:id="txtCelular" layoutX="344.0" layoutY="231.0" prefHeight="27.0" prefWidth="190.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+            <Label layoutX="340.0" layoutY="264.0" text="CORREO:">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Label>
+            <TextField fx:id="txtCorreo" layoutX="344.0" layoutY="287.0" prefHeight="27.0" prefWidth="190.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+            <!-- Sección: Información Laboral -->
+            <Label layoutX="340.0" layoutY="321.0" text="DEPENDENCIA:">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Label>
+            <ComboBox fx:id="cbDependencia" layoutX="344.0" layoutY="343.0" prefHeight="27.0" prefWidth="190.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px;" />
+
+            <Label layoutX="340.0" layoutY="378.0" text="CARGO:">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Label>
+            <ComboBox fx:id="cbCargo" layoutX="344.0" layoutY="398.0" prefHeight="27.0" prefWidth="190.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-radius: 25px; -fx-background-radius: 25px;" />
+            <TextField fx:id="txtNuevoCargo" layoutX="344.0" layoutY="433.0" prefHeight="27.0" prefWidth="190.0" promptText="Nombre nuevo cargo" style="-fx-border-radius: 25px;" />
+<Button layoutX="536.0" layoutY="433.0" onAction="#handleAgregarNuevoCargo" prefHeight="27.0" text="+" />
+
+            <Label layoutX="42.0" layoutY="378.0" text="FECHA DE INGRESO:">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Label>
+            <DatePicker fx:id="dpFechaIngreso" layoutX="44.0" layoutY="398.0" prefHeight="25.0" prefWidth="190.0" style="-fx-background-color: WHITE; -fx-border-color: grey; -fx-border-radius: 25px; -fx-background-radius: 25px;" />
+
+            <!-- Botón Guardar -->
+            <Button fx:id="btnGuardar" layoutX="117.0" layoutY="446.0" onAction="#guardarEmpleado" prefHeight="30.0" prefWidth="104.0" style="-fx-background-color: #5B96C3; -fx-border-radius: 25px;" text="GUARDAR" textFill="WHITE">
+                <font>
+                    <Font name="Arial Black" size="14.0" />
+                </font>
+            </Button>
+
+            <!-- Imagen de pie de página -->
+            <ImageView fitHeight="150.0" fitWidth="573.0" layoutX="4.0" layoutY="485.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@../footer.jpg" />
+                </image>
+            </ImageView>
+
+            <!-- Campo de búsqueda -->
+            
+            <TitledPane fx:id="titledPane" expanded="false" layoutX="42.0" layoutY="100.0" prefWidth="403.0" text="Lista de Empleados" textAlignment="CENTER">
+               <content>
+                    <TableView fx:id="tblEmpleados" prefHeight="426.0" prefWidth="399.0" style="-fx-background-color: white;">
+                        <columns>
+                            <TableColumn fx:id="colNombre" prefWidth="150" style="-fx-background-color: white; -fx-border-color: grey;" text="Nombre" />
+                            <TableColumn fx:id="colApellido" prefWidth="150" style="-fx-background-color: white; -fx-border-color: grey;" text="Apellido" />
+                            <TableColumn fx:id="colCedula" prefWidth="100" style="-fx-background-color: white; -fx-border-color: grey;" text="Cédula" />
+                        </columns>
+                    </TableView>
+               </content>
+            </TitledPane>
+            
+        </children>
+
+      </Pane>
+   </children>
+</Pane>

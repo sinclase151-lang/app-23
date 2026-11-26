@@ -1,0 +1,84 @@
+/* Estilo general de la pantalla */
+.root {
+    -fx-font-family: 'Sans-serif';
+    -fx-background-color: #ffffff;
+}
+
+/* Estilos para la parte azul del diseño */
+.polygon {
+    -fx-fill: #5B96C3;
+}
+
+/* Título del lado izquierdo ("ALMACEN AAPSA") */
+.label-title-left {
+    -fx-font-size: 28px;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+/* Título del lado derecho ("BIENVENIDO") */
+.label-title-right {
+    -fx-font-size: 28px;
+    -fx-text-fill: #0066CC;
+    -fx-font-weight: bold;
+}
+
+/* Subtítulo bajo "BIENVENIDO" */
+.label-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #A0A0A0;
+    -fx-font-weight: normal;
+}
+
+/* Estilo de las etiquetas de los campos */
+.label-field {
+    -fx-font-size: 14px;
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+}
+
+.text-field, .password-field {
+    -fx-border-color: #5B96C3;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+
+
+/* Estilo del botón de inicio de sesión */
+.button {
+    -fx-background-color: #EAF6FF;
+    -fx-border-color: #5B96C3;
+    -fx-border-width: 2px;
+    -fx-text-fill: #000000;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 40px;
+    -fx-pref-width: 160px;
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+}
+
+.button:hover {
+    -fx-background-color: #5B96C3;
+    -fx-text-fill: #ffffff;
+}
+
+/* Estilo del mensaje de error */
+.label-error {
+    -fx-text-fill: red;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Estilo del enlace de '¿Olvidaste tu contraseña?' */
+.label-link {
+    -fx-font-size: 12px;
+    -fx-text-fill: #5B96C3;
+    -fx-underline: true;
+}
+
+.label-link:hover {
+    -fx-text-fill: #003366;
+}

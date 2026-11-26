@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fx:id="rootScrollPane" 
+            fitToWidth="true" 
+            vbarPolicy="AS_NEEDED" 
+            style="-fx-background-color: white;" 
+            stylesheets="@/styles/comprobantea23.css" 
+            xmlns="http://javafx.com/javafx/18" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.ComprobanteA23Controller">
+    
+    <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1421.0" prefWidth="956.0" style="-fx-background-color: white;">
+      <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0" prefWidth="956.0">
+         <children>
+            <ComboBox fx:id="comboSugerencias" layoutX="150.0" layoutY="101.0" prefHeight="25.0" prefWidth="195.0" />
+            <Button fx:id="btnImprimirA23" layoutX="699.0" layoutY="76.0" mnemonicParsing="false" onAction="#handleImprimirA23" style="-fx-background-color: white; -fx-border-color: gray; -fx-border-radius: 10;" text="Guardar en pdf" />
+            <Button fx:id="btnMostrarPanelActivo" layoutX="389.0" layoutY="76.0" mnemonicParsing="false" onAction="#mostrarPanelSeleccionActivo" style="-fx-background-color: white; -fx-border-color: gray; -fx-border-radius: 10;" text="Agregar Activo" />
+
+            <Button fx:id="btnSeleccionarParaImprimir" layoutX="521.0" layoutY="76.0" onAction="#handleSeleccionarParaImprimir" style="-fx-background-color: white; -fx-border-radius: 10; -fx-border-color: gray;" text="Seleccionar para Imprimir" />
+            
+            <Button fx:id="btnRegresarHome" layoutX="32.0" layoutY="76.0" mnemonicParsing="false" onAction="#handleRegresarHome" style="-fx-background-color: white; -fx-border-color: gray; -fx-border-radius: 10;" text="Regresar" />
+            <Button fx:id="btnGuardarA23" layoutX="830.0" layoutY="76.0" mnemonicParsing="false" onAction="#handleGuardarA23" style="-fx-background-color: white; -fx-border-color: gray; -fx-border-radius: 10;" text="Guardar" />
+            <TextField fx:id="txtBuscarGeneral" layoutX="150.0" layoutY="76.0" prefHeight="25.0" prefWidth="192.0" />
+         </children>
+      </Pane>
+    
+    <VBox alignment="CENTER" layoutY="202.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1221.0" prefWidth="956.0" style="-fx-background-color: white;">
+         <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="98.0" prefWidth="956.0">
+            <children>
+            <Pane centerShape="false" layoutX="93.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="736.0" style="-fx-border-color: gray; -fx-border-width: 1px;">
+               <children>
+                  <Label alignment="CENTER" layoutX="235.0" layoutY="11.0" text="COMPROBANTRE DE REINTEGRO A-23">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Pane prefHeight="44.0" prefWidth="176.0" style="-fx-border-color: black; -fx-border-width: 1px;">
+                     <children>
+                        <ImageView fitHeight="44.0" fitWidth="176.0" layoutX="2.0" pickOnBounds="true">
+                           <image>
+                              <Image url="@../Logo-aapsa_horizontal.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </Pane>
+                  <Pane layoutX="608.0" prefHeight="44.0" prefWidth="128.0" style="-fx-border-color: black; -fx-border-width: 1px;">
+                     <children>
+                        <Label layoutX="4.0" text="Código:">
+                              <font>
+                                 <Font size="10.0" />
+                              </font>
+                           </Label>
+                        <Label layoutX="4.0" layoutY="14.0" text="Versión:">
+                              <font>
+                                 <Font size="10.0" />
+                              </font>
+                           </Label>
+                        <Label layoutX="4.0" layoutY="27.0" text="Vigencia:">
+                              <font>
+                                 <Font size="10.0" />
+                              </font>
+                           </Label>
+                        <Label layoutX="-37.0" layoutY="55.0" text="REGISTRO A-22 N°:" />
+                        <TextField fx:id="txtA22" layoutX="74.0" layoutY="56.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="17.0" prefWidth="34.0" />
+                           <Label layoutX="58.0" layoutY="1.0" text="F.SLO.034">
+                              <font>
+                                 <Font size="10.0" />
+                              </font>
+                           </Label>
+                           <Label layoutX="58.0" layoutY="15.0" text="8.0">
+                              <font>
+                                 <Font size="10.0" />
+                              </font>
+                           </Label>
+                           <Label layoutX="57.0" layoutY="28.0" text="26/03/2024">
+                              <font>
+                                 <Font size="10.0" />
+                              </font>
+                           </Label>
+                     </children>
+                  </Pane>
+               </children>
+            </Pane>
+               <Label layoutX="664.0" layoutY="79.0" text="REGISTRO A-23 N°:" />
+               <TextField fx:id="txtA23" layoutX="775.0" layoutY="80.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="17.0" prefWidth="34.0" />
+            </children>
+         </Pane>
+      <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="135.0" prefWidth="956.0">
+         <children>
+            <Pane layoutX="93.0" layoutY="3.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="119.0" prefWidth="736.0" style="-fx-border-color: gray; -fx-border-width: 1px;">
+               <children>
+            
+                        <!-- Información principal -->
+                        <GridPane alignment="CENTER" centerShape="false" layoutX="6.0" layoutY="7.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="106.0" prefWidth="724.0" scaleShape="false">
+                            <Label alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="28.0" prefWidth="144.0" text="FECHA DE REGISTRO:" textAlignment="RIGHT" GridPane.rowIndex="1">
+                           <font>
+                              <Font size="11.0" />
+                           </font></Label>
+          
+                            <Label alignment="CENTER_RIGHT" prefHeight="17.0" prefWidth="178.0" text="NOMBRES Y APELLIDOS:" textAlignment="RIGHT" GridPane.rowIndex="2">
+                           <font>
+                              <Font size="11.0" />
+                           </font></Label>
+                            <TextField fx:id="txtDireccion" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="251.0" styleClass="underline" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                           <font>
+                              <Font size="10.0" />
+                           </font></TextField>
+               
+                            <Label alignment="CENTER_RIGHT" prefHeight="17.0" prefWidth="178.0" text="DIRECCIÓN:" textAlignment="RIGHT" GridPane.rowIndex="3">
+                           <font>
+                              <Font size="11.0" />
+                           </font></Label>
+                            <TextField fx:id="txtCorreo" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="251.0" styleClass="underline" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+               
+                            <Label alignment="CENTER_RIGHT" prefHeight="17.0" prefWidth="179.0" text="CORREO:" textAlignment="RIGHT" GridPane.rowIndex="4">
+                           <font>
+                              <Font size="11.0" />
+                           </font></Label>
+                            <TextField fx:id="txtCargo" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="251.0" styleClass="underline" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <Label alignment="CENTER_RIGHT" prefHeight="23.0" prefWidth="178.0" text="CEDULA:" textAlignment="RIGHT" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                           <font>
+                              <Font size="11.0" />
+                           </font></Label>
+                        <Label alignment="CENTER_RIGHT" prefHeight="28.0" prefWidth="179.0" text="CELULAR:" textAlignment="RIGHT" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                           <font>
+                              <Font size="11.0" />
+                           </font></Label>
+                        <Label alignment="CENTER_RIGHT" prefHeight="23.0" prefWidth="178.0" text="DEPENDENCIA:" textAlignment="RIGHT" GridPane.columnIndex="2" GridPane.rowIndex="4">
+                           <font>
+                              <Font size="11.0" />
+                           </font></Label>
+                        <Label alignment="CENTER_RIGHT" prefHeight="25.0" prefWidth="178.0" text="FECHA DE INGRESO:" textAlignment="RIGHT" GridPane.columnIndex="2" GridPane.rowIndex="5">
+                           <font>
+                              <Font size="11.0" />
+                           </font></Label>
+                        <TextField fx:id="txtCedula" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="170.0" styleClass="underline" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                        <opaqueInsets>
+                           <Insets />
+                        </opaqueInsets>
+                     </TextField>
+                        <TextField fx:id="txtCelular" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="170.0" styleClass="underline" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtDependencia" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="170.0" styleClass="underline" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+                        <TextField fx:id="txtFechaIngreso" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="170.0" styleClass="underline" GridPane.columnIndex="3" GridPane.rowIndex="5" />
+                        <DatePicker fx:id="dpFechaDocumentoA23" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="20.0" prefWidth="251.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtNombreApellido" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="252.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </TextField>
+                        <Label alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="17.0" prefWidth="202.0" text="CARGO:" textAlignment="RIGHT" GridPane.rowIndex="5">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                        </Label>
+                        <columnConstraints>
+                           <ColumnConstraints maxWidth="152.0" minWidth="-Infinity" prefWidth="143.0" />
+                           <ColumnConstraints maxWidth="270.0" minWidth="-Infinity" prefWidth="252.0" />
+                           <ColumnConstraints maxWidth="151.0" minWidth="-Infinity" prefWidth="149.0" />
+                           <ColumnConstraints maxWidth="197.0" minWidth="-Infinity" prefWidth="175.0" />
+                        </columnConstraints>
+                        <rowConstraints>
+                           <RowConstraints maxHeight="0.0" minHeight="0.0" prefHeight="0.0" />
+                           <RowConstraints maxHeight="28.0" minHeight="23.0" prefHeight="23.0" />
+                           <RowConstraints maxHeight="28.0" minHeight="20.0" prefHeight="22.0" />
+                           <RowConstraints maxHeight="29.0" minHeight="13.0" prefHeight="22.0" />
+                           <RowConstraints maxHeight="31.0" minHeight="17.0" prefHeight="18.0" />
+                           <RowConstraints maxHeight="36.0" minHeight="16.0" prefHeight="21.0" />
+                        </rowConstraints>
+                        </GridPane>
+               </children>
+            </Pane>
+         </children>
+      </Pane>
+            
+         <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="485.0" prefWidth="956.0">
+            <children>
+               <TableView fx:id="tablaReintegros" fixedCellSize="0.0" layoutX="93.0" layoutY="7.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="476.0" prefWidth="736.0" stylesheets="@/styles/comprobantea23.css">
+            <columns>
+                <TableColumn fx:id="colDescripcionItemReintegrado" minWidth="-Infinity" prefWidth="350.0" resizable="false" style="-fx-alignment: center;" styleClass="styles\comprobantea23.css" text="Descripción" />
+                <TableColumn fx:id="colConsecutivoItemReintegrado" minWidth="-Infinity" prefWidth="75.0" resizable="false" style="-fx-alignment: center;" styleClass="styles\comprobantea23.css" text="Consecutivo&#10;Almacén" />
+                <TableColumn fx:id="colUnidadItemReintegrado" minWidth="-Infinity" prefWidth="65.0" resizable="false" style="-fx-alignment: center;" styleClass="styles\comprobantea23.css" text="Unidad de&#10;Medida" />
+                <TableColumn fx:id="colCantidadEntregadaOriginalA22" minWidth="-Infinity" prefWidth="60.0" resizable="false" style="-fx-alignment: center;" styleClass="styles\comprobantea23.css" text="Cantidad&#10;Solicitada" />
+                <TableColumn fx:id="colCantidadAReintegrar" minWidth="-Infinity" prefWidth="65.0" resizable="false" style="-fx-alignment: center;" styleClass="styles\comprobantea23.css" text="Cantidad&#10;Entregada" />
+                <TableColumn fx:id="colFechaEntregaOriginalA22" minWidth="-Infinity" prefWidth="55.0" resizable="false" style="-fx-alignment: center;" styleClass="styles\comprobantea23.css" text="Fecha de&#10;Entrega" />
+                     <TableColumn fx:id="colFechaItemReintegro" prefWidth="70.0" text="Fecha de&#10;Reintegro" />
+            </columns>
+        </TableView>
+            </children>
+         <VBox.margin>
+            <Insets top="23.0" />
+         </VBox.margin>
+         </Pane>
+         <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="84.0" prefWidth="956.0">
+            <children>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="94.0" layoutY="8.0" text="MOTIVO DEL REINTEGRO" />
+               <Pane layoutX="93.0" layoutY="33.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="38.0" prefWidth="337.0" style="-fx-border-color: gray;">
+                  <children>
+                  <ComboBox fx:id="cmbMotivoReintegro" layoutX="5.0" layoutY="6.0" prefHeight="26.0" prefWidth="327.0" promptText="Seleccione el motivo del reintegro..." style="-fx-border-color: gray;" />
+                  </children>
+               </Pane>
+               <Pane layoutX="443.0" layoutY="34.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="37.0" prefWidth="387.0" style="-fx-border-color: gray;">
+                  <children>
+                     <TextArea fx:id="txtObservacionA23" layoutX="4.0" layoutY="5.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="378.0" style="-fx-border-color: gray;" wrapText="true" />
+                  </children>
+               </Pane>
+               <Label alignment="CENTER" contentDisplay="CENTER" layoutX="443.0" layoutY="6.0" text="OBSERVACION" />
+            </children>
+         </Pane>
+         <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="92.0" prefWidth="956.0">
+            <children>
+      
+                      
+            <VBox fx:id="panelSeleccionActivoDeA22" alignment="CENTER_LEFT" layoutX="94.0" layoutY="-922.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="555.0" prefWidth="689.0" spacing="10" style="-fx-background-color: #f0f0f0; -fx-border-color: #B0B0B0; -fx-border-radius: 8; -fx-padding: 15;" visible="false"> <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="28.0" style="-fx-font-weight: bold; -fx-font-size: 16;" text="Seleccionar Activos de Entrega A22 para Reintegrar" />
+      
+            <TextField fx:id="txtBuscarActivoEnA22Panel" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onKeyReleased="#buscarActivoEnA22PanelFiltrado" prefHeight="25.0" prefWidth="250.0" promptText="Buscar en esta entrega..." />
+      
+            <TableView fx:id="tblActivosDeA22OriginalPanel" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="280.0" prefWidth="670.0"> <columns>
+                    <TableColumn fx:id="colPanelA22Desc" prefWidth="250.0" text="Descripción del Activo" />
+                    <TableColumn fx:id="colPanelA22Consec" prefWidth="100.0" text="Consecutivo" />
+                    <TableColumn fx:id="colPanelA22CantEntregada" prefWidth="100.0" style="-fx-alignment: CENTER;" text="Cant. Entregada&#10;(en A22)" />
+                    <TableColumn fx:id="colPanelA22CantYaReintegrada" prefWidth="100.0" style="-fx-alignment: CENTER;" text="Cant. Ya Reintegrada&#10;(Total Anterior)" />
+                    <TableColumn fx:id="colPanelA22CantPendiente" prefWidth="100.0" style="-fx-alignment: CENTER;" text="Cant. Pendiente&#10;de Reintegro" />
+                </columns>
+            </TableView>
+      
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Cantidad a Reintegrar esta vez:" />
+                <TextField fx:id="txtPanelCantidadAReintegrar" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="80.0" promptText="Cantidad" />
+                </HBox>
+      
+            <HBox alignment="CENTER_RIGHT" prefWidth="670.0" spacing="10"> <Button fx:id="btnAgregarItemAReintegro" minHeight="-Infinity" minWidth="-Infinity" onAction="#confirmarSeleccionActivoParaReintegro" styleClass="button-agregar" text="Agregar al Reintegro A23" /> <Button fx:id="btnCancelarAgregarItemReintegro" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onAction="#ocultarPanelSeleccionActivoDeA22" styleClass="button-cancelar" text="Cerrar Panel" /> </HBox>
+        </VBox>
+                  <!-- Nota -->
+                  <Label layoutX="94.0" layoutY="-3.0" text="REINTEGRO DE MATERIALES" />
+               <Label alignment="CENTER" contentDisplay="CENTER" layoutX="93.0" layoutY="19.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="736.0" style="-fx-border-color: gray;" wrapText="true">
+                  <font>
+                     <Font name="Century Gothic" size="9.0" />
+                  </font></Label>
+               <Label alignment="CENTER" contentDisplay="CENTER" layoutX="107.0" layoutY="32.0" prefHeight="15.0" prefWidth="50.0" text="GIRO N°:" />
+               <TextField fx:id="txtGiroNA23" alignment="CENTER" layoutX="157.0" layoutY="31.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="21.0" prefWidth="120.0" style="-fx-border-color: gray;" />
+               <Label alignment="CENTER" contentDisplay="CENTER" layoutX="343.0" layoutY="32.0" prefHeight="17.0" prefWidth="72.0" text="BOLETIN N°:" />
+               <TextField fx:id="txtBoletinNA23" alignment="CENTER" layoutX="416.0" layoutY="30.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="21.0" prefWidth="120.0" style="-fx-border-color: gray;" />
+               <Label alignment="CENTER" contentDisplay="CENTER" layoutX="605.0" layoutY="33.0" prefHeight="17.0" prefWidth="88.0" text="FECHA SALIDA:" />
+               <DatePicker fx:id="dpFechaSalidaA23" layoutX="695.0" layoutY="31.0" prefHeight="21.0" prefWidth="150.0" promptText="Fecha Salida" style="-fx-border-color: gray;" />
+            </children>
+         </Pane>
+         <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="956.0">
+            <children>
+      
+                              <!-- Firmas -->
+                  <HBox alignment="CENTER" layoutX="93.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="87.0" prefWidth="736.0" spacing="50">
+                      <VBox alignment="CENTER">
+                     <TextField fx:id="txtRecibidoPorA23" alignment="CENTER" styleClass="underline" />
+                          <Label prefHeight="17.0" prefWidth="88.0" text="RECIBIDO POR" />
+                      </VBox>
+                      <VBox alignment="CENTER">
+                     <TextField visible="false" />
+                          <Label text="VISTO BUENO ALMACENISTA" visible="false" />
+                      </VBox>
+                      <VBox alignment="CENTER">
+                          <TextField fx:id="txtReintegradoPorA23" styleClass="underline" />
+                          <Label text="REINTEGRADO POR" />
+                      </VBox>
+                  <opaqueInsets>
+                     <Insets />
+                  </opaqueInsets>
+                  </HBox>
+            </children>
+         </Pane>
+         <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="956.0">
+            <children>
+               <Pane layoutX="79.0" layoutY="4.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="86.0" prefWidth="767.0">
+                  <children>
+                     <ImageView fitHeight="86.0" fitWidth="767.0" layoutY="-1.0" nodeOrientation="INHERIT" pickOnBounds="true">
+                        <image>
+                           <Image url="@../footer.jpg" />
+                        </image>
+                     </ImageView>
+                  </children>
+               </Pane>
+            </children>
+         </Pane>
+
+        </VBox>
+      <Button fx:id="btnLimpiarVista" layoutX="31.0" layoutY="124.0" mnemonicParsing="false" style="-fx-background-color: white; -fx-border-color: gray; -fx-border-radius: 10;" onAction="#handleLimpiarVista" text="Limpiar" />
+        
+        </Pane>
+</ScrollPane>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Pagination?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.DatabaseViewController">
+   <top>
+      <VBox spacing="10.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </BorderPane.margin>
+         <children>
+            <Label text="Visor General de Base de Datos">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label text="Seleccionar Entidad:" />
+                  <ComboBox fx:id="cmbSelectorEntidad" prefWidth="200.0" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <left>
+      <VBox fx:id="panelFiltrosPlaceholder" prefWidth="250.0" spacing="10.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="10.0" left="10.0" right="5.0" top="5.0" />
+         </BorderPane.margin>
+         <padding>
+            <Insets top="5.0" />
+         </padding>
+         <children>
+            <Label text="Filtros Específicos">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <VBox fx:id="panelFiltrosDinamicos" spacing="10.0" VBox.vgrow="ALWAYS" />
+            <HBox spacing="10.0">
+               <children>
+                  <Button fx:id="btnAplicarFiltros" mnemonicParsing="false" onAction="#onAplicarFiltrosClicked" text="Aplicar Filtros" />
+                  <Button fx:id="btnLimpiarFiltros" mnemonicParsing="false" onAction="#onLimpiarFiltrosClicked" text="Limpiar" />
+                  <Button fx:id="btnRegresarHome" mnemonicParsing="false" onAction="#handleRegresarHome" text="Regresar" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <VBox spacing="10.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="10.0" left="5.0" right="10.0" top="5.0" />
+         </BorderPane.margin>
+         <children>
+            <TableView fx:id="tblResultados" VBox.vgrow="ALWAYS">
+               </TableView>
+            <Pagination fx:id="paginationControl" pageCount="1" />
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+               <children>
+                  </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
